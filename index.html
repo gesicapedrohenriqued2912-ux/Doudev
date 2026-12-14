@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duo Dev – Sites e sistemas Full Stack animados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3FF;--surface:#FFFFFF;--ink:#1A1238;--muted:#5B5280;--line:#DDD6F5;--a:#D62A74;--b:#0C8F82;--term:#1A1238;--term-ink:#EDE9FF;
+--display:"Sora","Helvetica Neue",Arial,sans-serif;--body:"DM Sans","Segoe UI",Roboto,Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120D29;--surface:#1B1440;--ink:#F1EEFF;--muted:#AFA6D6;--line:#2E2560;--a:#FF5C9A;--b:#3DE0D0;--term:#0B0820;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120D29;--surface:#1B1440;--ink:#F1EEFF;--muted:#AFA6D6;--line:#2E2560;--a:#FF5C9A;--b:#3DE0D0;--term:#0B0820;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.025em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem;position:relative}
+
+/* topo */
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;padding-bottom:1.25rem}
+.logo{font:800 1.3rem var(--display);text-decoration:none}
+.logo i{font-style:normal;color:var(--a)}
+nav{display:flex;gap:1.25rem;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted);position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover{color:var(--ink)}
+nav a:hover::after{transform:scaleX(1)}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+
+/* hero */
+.hero{position:relative;overflow:clip;padding:2rem 0 5rem}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--a);top:-80px;right:-60px;animation:float1 14s ease-in-out infinite}
+.b2{width:300px;height:300px;background:var(--b);bottom:-100px;left:-60px;animation:float2 17s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(-70px,60px) scale(1.15)}}
+@keyframes float2{50%{transform:translate(80px,-50px) scale(1.1)}}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:880px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(2.3rem,6.6vw,4rem);font-weight:800}
+.rot{display:inline-block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;animation:swap .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(55%) rotate(2deg)}to{opacity:1;transform:none}}
+.lead{margin-top:1.25rem;color:var(--muted);font-size:1.15rem;max-width:33rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:.9rem 1.5rem;border-radius:12px;font:700 1rem var(--display);text-decoration:none;border:2px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:var(--a);border-color:var(--a);color:#fff;animation:pulse 2.6s infinite}
+.btn.main::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
+@keyframes shine{0%,60%{left:-70%}100%{left:130%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 55%,transparent)}70%,100%{box-shadow:0 0 0 16px transparent}}
+
+/* terminal */
+.term{background:var(--term);color:var(--term-ink);border-radius:16px;box-shadow:0 24px 60px -20px rgba(40,10,90,.55);overflow:hidden;font:500 .95rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;animation:rise 1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.bar{display:flex;gap:.45rem;padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}
+.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+#out{margin:0;padding:1.1rem 1.1rem 1.3rem;min-height:11.5rem;white-space:pre-wrap;font:inherit}
+.ok{color:#3DE0D0}.cmd{color:#FF8FBA}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--term-ink);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* seções */
+section.s{padding:4.5rem 0;border-top:1px solid var(--line)}
+section.s h2{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:700;max-width:30rem}
+.sub{margin-top:.9rem;color:var(--muted);max-width:36rem}
+.cards{display:grid;gap:1.25rem;margin-top:2.25rem}
+@media (min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:var(--a);box-shadow:0 18px 40px -18px var(--a)}
+.card .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--b) 18%,transparent);font-size:1.4rem;transition:transform .4s}
+.card:hover .ic{transform:rotate(-12deg) scale(1.15)}
+.card h3{font-size:1.3rem;margin-top:1rem}
+.card p{margin-top:.6rem;color:var(--muted);font-size:1rem}
+
+/* faixa de tecnologias */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:1rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:2.5rem;width:max-content;animation:slide 26s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font:700 1.25rem var(--display);color:var(--muted);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* processo */
+ol.steps{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:1.5rem;counter-reset:s}
+@media (min-width:820px){ol.steps{grid-template-columns:repeat(4,1fr)}}
+ol.steps li{counter-increment:s;position:relative;padding-top:1.1rem}
+ol.steps li::before{content:"";position:absolute;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*1s + .2s)}
+ol.steps li.on::before,html:not(.js) ol.steps li::before{transform:scaleX(1)}
+ol.steps li::after{content:counter(s);display:block;font:800 2rem var(--display);color:var(--a);order:-1}
+ol.steps b{display:block;font:700 1.1rem var(--display);margin-top:.2rem}
+ol.steps span{color:var(--muted);font-size:.98rem}
+
+/* contato */
+.contact{margin:1rem 0 3rem;padding:3rem 1.5rem;border-radius:24px;color:#fff;background:linear-gradient(120deg,#5B2BD6,#D62A74,#0C8F82);background-size:240% 240%;animation:grad 12s ease infinite}
+@keyframes grad{50%{background-position:100% 50%}}
+.contact h2{max-width:30rem;font-size:clamp(1.8rem,4.4vw,2.6rem)}
+.contact .sub{color:#fff;opacity:.9}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.main{background:#fff;border-color:#fff;color:#1A1238;animation:none}
+.contact .btn.main::after{display:none}
+footer{padding:0 0 2rem;color:var(--muted);font-size:.9rem}
+
+/* aparecer ao rolar */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease calc(var(--d,0)*1s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*1s)}
+.js .rv.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  ol.steps li::before{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo">Duo<i>Dev</i></a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a class="keep" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Criamos <span class="rot" id="rot">sites</span> que funcionam de verdade.</h1>
+        <p class="lead">Somos uma dupla de desenvolvedores Full Stack. Cuidamos do visual, da lógica por trás e da publicação, para você só se preocupar com o seu negócio.</p>
+        <div class="cta">
+          <a class="btn main" href="#contato">Pedir orçamento</a>
+          <a class="btn" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+      <div class="term" aria-label="Exemplo de projeto sendo criado">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <pre id="out"></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-label="Tecnologias que usamos">
+    <div class="track" id="track">
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>APIs REST</span><span>Banco SQL</span><span>Git</span>
+    </div>
+  </div>
+
+  <section class="s" id="servicos">
+    <div class="wrap">
+      <h2 class="rv">O que fazemos</h2>
+      <p class="sub rv" style="--d:.1">Do site simples ao sistema completo. Você escolhe o tamanho e nós construímos.</p>
+      <div class="cards">
+        <article class="card rv" style="--d:.1"><div class="ic">🌐</div><h3>Sites</h3><p>Institucionais e landing pages, rápidos e bonitos no celular e no computador.</p></article>
+        <article class="card rv" style="--d:.25"><div class="ic">🛒</div><h3>Lojas virtuais</h3><p>Catálogo, carrinho e pedidos para você vender online.</p></article>
+        <article class="card rv" style="--d:.4"><div class="ic">⚙️</div><h3>Sistemas sob medida</h3><p>Painéis, cadastros, agendamentos e relatórios para organizar a sua rotina.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="processo">
+    <div class="wrap">
+      <h2 class="rv">Como trabalhamos</h2>
+      <p class="sub rv" style="--d:.1">Você sabe o que acontece em cada etapa.</p>
+      <ol class="steps">
+        <li class="rv" style="--d:0"><b>Conversa</b><span>Entendemos o que você precisa.</span></li>
+        <li class="rv" style="--d:.2"><b>Proposta</b><span>Escopo, prazo e valor antes de começar.</span></li>
+        <li class="rv" style="--d:.4"><b>Desenvolvimento</b><span>Entregas parciais para você aprovar.</span></li>
+        <li class="rv" style="--d:.6"><b>Publicação</b><span>No ar, com suporte depois.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="contact rv" id="contato">
+      <h2>Vamos tirar sua ideia do papel?</h2>
+      <p class="sub">Conte o que você precisa e respondemos com uma proposta.</p>
+      <div class="cta">
+        <a class="btn main" href="https://wa.me/15996325316">Chamar no WhatsApp</a>
+        <a class="btn" href="mailto:dominguesdelimapedrohenrique@gmail.com">Enviar e-mail</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 Duo Dev. Todos os direitos reservados.</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  // duplica a faixa para o loop contínuo
+  var track = document.getElementById("track");
+  track.innerHTML += track.innerHTML;
+
+  // palavra que troca no título
+  var rot = document.getElementById("rot"), words = ["sites","sistemas","lojas virtuais","painéis"], wi = 0;
+  if(!reduce){
+    setInterval(function(){
+      wi = (wi + 1) % words.length;
+      rot.textContent = words[wi];
+      rot.style.animation = "none"; void rot.offsetWidth; rot.style.animation = "";
+    }, 2400);
+  }
+
+  // terminal que digita sozinho
+  var out = document.getElementById("out");
+  var lines = [
+    ["$ ", "cmd", "criar projeto cliente"],
+    ["✔ ", "ok", "Interface pronta"],
+    ["✔ ", "ok", "Servidor rodando"],
+    ["✔ ", "ok", "Banco de dados conectado"],
+    ["✔ ", "ok", "Publicado no ar"]
+  ];
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  async function run(){
+    while(true){
+      var html = "";
+      for(var i = 0; i < lines.length; i++){
+        var l = lines[i], txt = "";
+        for(var c = 0; c < l[2].length; c++){
+          txt += l[2][c];
+          out.innerHTML = html + '<span class="' + l[1] + '">' + l[0] + '</span>' + esc(txt) + '<span class="cur"></span>';
+          await sleep(i === 0 ? 70 : 28);
+        }
+        html += '<span class="' + l[1] + '">' + l[0] + '</span>' + esc(l[2]) + "\n";
+        out.innerHTML = html + '<span class="cur"></span>';
+        await sleep(i === 0 ? 500 : 380);
+      }
+      await sleep(3200);
+    }
+  }
+  if(reduce){
+    out.innerHTML = lines.map(function(l){ return '<span class="' + l[1] + '">' + l[0] + '</span>' + esc(l[2]); }).join("\n");
+  } else { run(); }
+
+  // aparecer ao rolar
+  var items = document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("on"); });
+  }
+})();
+</script>
+</body>
+</html>
